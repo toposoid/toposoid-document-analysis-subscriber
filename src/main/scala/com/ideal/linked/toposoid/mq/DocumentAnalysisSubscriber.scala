@@ -101,22 +101,22 @@ object DocumentAnalysisSubscriber extends App {
         val knowledgeForImages: List[KnowledgeForImage] = knowledge.knowledgeForImages.map(y => {
           Option(y.id) match {
             case Some(x) => {
-              if(x.strip().equals("")) KnowledgeForImage(java.util.UUID.randomUUID().toString, y.imageReference)
+              if(x.strip().equals("")) KnowledgeForImage(ToposoidUtils.generateId(), y.imageReference)
               else y
             }
             case None => {
-              KnowledgeForImage(java.util.UUID.randomUUID().toString, y.imageReference)
+              KnowledgeForImage(ToposoidUtils.generateId(), y.imageReference)
             }
           }
         })
         val knowledgeForTables: List[KnowledgeForTable] = knowledge.knowledgeForTables.map(y => {
           Option(y.id) match {
             case Some(x) => {
-              if (x.strip().equals("")) KnowledgeForTable(java.util.UUID.randomUUID().toString, y.tableReference)
+              if (x.strip().equals("")) KnowledgeForTable(ToposoidUtils.generateId(), y.tableReference)
               else y
             }
             case None => {
-              KnowledgeForTable(java.util.UUID.randomUUID().toString, y.tableReference)
+              KnowledgeForTable(ToposoidUtils.generateId(), y.tableReference)
             }
           }
         })
