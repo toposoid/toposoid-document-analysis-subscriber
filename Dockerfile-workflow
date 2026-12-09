@@ -10,4 +10,5 @@ RUN apt-get update \
 && cd toposoid-document-analysis-subscriber \
 && git pull \
 && git fetch origin ${TARGET_BRANCH} \
-&& git checkout ${TARGET_BRANCH}
+&& git checkout ${TARGET_BRANCH} \
+&& mkdir -p /tmp/share
