@@ -25,7 +25,7 @@ docker compose up
 ## Usage
 ```bash
 TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-document-analysis-subscriber/ {print $1}') bash -c "cd /app/toposoid-document-analysis-subscriber && ./get_test_token.sh") && curl -X POST localhost:9012/uploadDocumentFile -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}'
-curl -X POST localhost:9012/uploadDocumentFile -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -F "uploadfile=@YourFilePath;type=application/octet-stream"
+-F "uploadfile=@YourFilePath;type=application/octet-stream"
 ```
 ## Note
 
