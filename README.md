@@ -1,20 +1,20 @@
-# toposoid-knowledge-register-subscriber
+# toposoid-document-analysis-subscriber
 This is a subscriber that works as a microservice within the Toposoid project.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 This microservice provides the functionality to register from a document.
 
 
 ## Requirements
-Scala version 2.13.x,   
-Sbt version 1.4.9.
+Scala version 3.3.6,   
+Sbt version 1.9.0
 
 ## Recommended Environment For Standalone
 * Required: at least 8GB of RAM.
-* Required: at least 1.33G of HDD(Docker Image Size)
+* Required: at least 4.28G of HDD(Docker Image Size)
 
 ## Setup
 ```
-sbt　publishLocal
+docker compose up
 ```
 * This library uses The PDF Extract API. In order to use The PDF Extract API, you need to create credentials. https://developer.adobe.com/document-services/apis/pdf-services/
   After creating the credentials, please set the following environment variables in docker-compose.yml.
@@ -24,6 +24,7 @@ sbt　publishLocal
 
 ## Usage
 ```bash
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-document-analysis-subscriber/ {print $1}') bash -c "cd /app/toposoid-document-analysis-subscriber && ./get_test_token.sh") && curl -X POST localhost:9012/uploadDocumentFile -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}'
 curl -X POST localhost:9012/uploadDocumentFile -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -F "uploadfile=@YourFilePath;type=application/octet-stream"
 ```
 ## Note
