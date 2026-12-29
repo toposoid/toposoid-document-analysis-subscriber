@@ -4,6 +4,8 @@ Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project
 This microservice provides the functionality to register from a document.
 
 
+[![Test And Build](https://github.com/toposoid/toposoid-document-analysis-subscriber/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-document-analysis-subscriber/actions/workflows/action-main.yml)
+
 ## Requirements
 Scala version 3.3.6,   
 Sbt version 1.9.0
@@ -24,7 +26,7 @@ docker compose up
 
 ## Usage
 ```bash
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-document-analysis-subscriber/ {print $1}') bash -c "cd /app/toposoid-document-analysis-subscriber && ./get_test_token.sh") && curl -X POST localhost:9012/uploadDocumentFile -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}'
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-document-analysis-subscriber/ {print $1}') bash -c "cd /app/toposoid-document-analysis-subscriber && ./get_test_token.sh") && curl -X POST localhost:9012/uploadDocumentFile -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}'
 -F "uploadfile=@YourFilePath;type=application/octet-stream"
 ```
 ## Note
